@@ -16,6 +16,10 @@ public class Materiel {
         return id;
     }
 
+    public String getNom() {
+        return nom;
+    }
+
     public Statut getStatut() {
         return statut;
     }
