@@ -9,7 +9,7 @@ on:
 
 jobs:
   tests:
-    name: Tests Maven, PostgreSQL et JaCoCo
+    name: Tests Maven et JaCoCo
     runs-on: ubuntu-latest
 
     services:
