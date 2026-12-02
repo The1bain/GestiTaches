@@ -9,8 +9,28 @@ on:
 
 jobs:
   tests:
-    name: Tests Maven et JaCoCo
+    name: Tests Maven, PostgreSQL et JaCoCo
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: gestitaches_test
+          POSTGRES_USER: gestitaches_test
+          POSTGRES_PASSWORD: test_password_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gestitaches_test -d gestitaches_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/gestitaches_test
+      SPRING_DATASOURCE_USERNAME: gestitaches_test
+      SPRING_DATASOURCE_PASSWORD: test_password_ci
 
     steps:
       - name: Recuperer le code
@@ -23,8 +43,26 @@ jobs:
           java-version: '17'
           cache: maven
 
+      - name: Creer la table materiels
+        env:
+          PGPASSWORD: test_password_ci
+        run: |
+          psql -h localhost -U gestitaches_test -d gestitaches_test <<'SQL'
+          CREATE TABLE IF NOT EXISTS materiels (
+              id VARCHAR(100) PRIMARY KEY,
+              nom VARCHAR(255) NOT NULL,
+              statut VARCHAR(30) NOT NULL DEFAULT 'DISPONIBLE',
+              CONSTRAINT materiels_statut_check
+                  CHECK (statut IN (
+                      'DISPONIBLE',
+                      'EMPRUNTE',
+                      'EN_REPARATION'
+                  ))
+          );
+          SQL
+
       - name: Executer les tests et verifier la couverture
-        run: mvn -B verify
+        run: mvn -B clean verify
 
       - name: Publier le rapport JaCoCo
         if: always()
@@ -35,6 +73,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Publier le SBOM CycloneDX
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: sbom
