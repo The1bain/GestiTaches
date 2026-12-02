@@ -1,62 +1,155 @@
 
 # GestiTaches
 
-## Description du projet
+## 1. Présentation du projet
 
-GestiTaches est une application web de gestion de tâches personnelles. Elle permet aux utilisateurs de créer des tâches avec un titre, une description et une date d'échéance, de les consulter, de les modifier, de les marquer comme terminées et de les supprimer.
+GestiTaches est un projet de session INF1763 réalisé individuellement avec l'autorisation du professeur.
 
-Le projet comprend un frontend pour l'interface utilisateur et un backend prévu pour l'API et le stockage des tâches.
+Le projet comprend une application web de gestion de tâches personnelles ainsi qu'un module Java de gestion des prêts de matériel, nommé PrêtMatériel.
 
-## Membres de l'équipe et responsabilités
+Le développement utilise GitHub Flow, des tests automatisés, une intégration continue GitHub Actions, Docker et des outils de qualité logicielle.
 
-Le projet GestiTaches est réalisé individuellement, avec l'autorisation du professeur.
+### Application GestiTaches
 
-**The1bain — Responsable unique du projet**
+L'application vise à permettre aux utilisateurs de :
 
-J'assure les responsabilités suivantes :
+- Créer des tâches avec un titre, une description et une échéance.
+- Consulter leurs tâches.
+- Modifier et supprimer des tâches.
+- Marquer des tâches comme terminées.
+- Filtrer et rechercher des tâches.
 
-- Gestion du dépôt GitHub, des branches et des Pull Requests.
-- Développement du frontend et du backend.
-- Configuration du build et des outils de qualité du code.
-- Création et exécution des tests automatisés.
-- Gestion du backlog, des issues et des priorités.
-- Rédaction et mise à jour de la documentation.
+Le frontend HTML et son système de construction sont présents. Les fonctionnalités dynamiques complètes de gestion des tâches restent à développer.
+
+### Module PrêtMatériel
+
+Le module PrêtMatériel comprend :
+
+- La gestion des équipements.
+- La consultation et la modification des équipements.
+- La suppression contrôlée des équipements.
+- Une logique métier de prêt et de retour.
+- Une API REST Spring Boot.
+- Une base PostgreSQL pour les équipements.
+- Des tests unitaires et des tests d'intégration.
+
+Les fonctionnalités de l'API de gestion des équipements ont été développées et vérifiées. L'exposition REST complète de toutes les opérations métier de prêt reste à finaliser.
+
+---
+
+## 2. Organisation individuelle
+
+Le projet est réalisé individuellement, avec l'autorisation du professeur.
+
+**Responsable unique : The1bain**
+
+Responsabilités :
+
+- Gestion du dépôt GitHub.
+- Gestion des branches et des Pull Requests.
+- Développement frontend et backend.
+- Configuration des tests automatisés.
+- Gestion des issues et du backlog.
+- Configuration Docker et PostgreSQL.
+- Intégration continue.
+- Documentation et livraison.
 
 Les vérifications sont réalisées personnellement et ne constituent pas des revues indépendantes.
 
-## Stratégie de branchement
+---
 
-La stratégie choisie est GitHub Flow. Elle est adaptée à ce projet individuel car elle est simple et permet de développer chaque fonctionnalité sur une branche séparée avant de la fusionner dans la branche principale via une Pull Request.
+## 3. Stratégie GitHub Flow
 
-## Convention de nommage des branches
+Le développement utilise GitHub Flow.
 
-- `main` : branche principale et stable du projet.
-- `feature/nom-court` : ajout d'une fonctionnalité.
-- `fix/nom-court` : correction d'un bogue.
-- `docs/nom-court` : modification de la documentation.
-- `test/nom-court` : ajout ou vérification de tests.
+La branche `main` contient les modifications intégrées.
 
-Chaque modification est effectuée sur une branche dédiée, puis intégrée à `main` à travers une Pull Request.
+Les nouvelles fonctionnalités sont développées sur des branches séparées puis intégrées au moyen de Pull Requests.
 
-## Build et tests - TD 2
+### Convention de nommage
+
+- `main` : branche principale.
+- `feature/nom-court` : nouvelle fonctionnalité.
+- `fix/nom-court` : correction.
+- `docs/nom-court` : documentation.
+- `test/nom-court` : tests automatisés.
+
+Le workflow comprend :
+
+1. Création d'une issue.
+2. Création d'une branche.
+3. Développement et tests.
+4. Commit et push.
+5. Création d'une Pull Request.
+6. Vérification du pipeline CI.
+7. Fusion dans `main`.
+
+Cette organisation permet de conserver une traçabilité des changements.
+
+---
+
+## 4. Technologies utilisées
+
+### Frontend
+
+- HTML
+- JavaScript
+- Node.js
+- npm
+- ESLint
+- EditorConfig
+
+### Backend Java
+
+- Java 17
+- Spring Boot 3
+- Maven
+- API REST
+- JDBC
+
+### Base de données
+
+- PostgreSQL 16
+- Pilote JDBC PostgreSQL
+- Stockage persistant Docker
+
+### Qualité et tests
+
+- JUnit 5
+- Mockito
+- Maven Surefire
+- Maven Failsafe
+- JaCoCo
+- CycloneDX
+- GitHub Actions
+- Dependabot
+
+### Infrastructure
+
+- Docker
+- Docker Compose
+- Nginx
+- Git et GitHub
+
+---
+
+## 5. TD2 — Build et tests JavaScript
 
 ### Prérequis
 
-- Node.js et npm.
-- GNU Make.
-- Git.
+- Node.js et npm
+- GNU Make
+- Git
 
-### Installation des dépendances
+### Installation
 
-Depuis la racine du projet :
+Depuis la racine :
 
 ```bash
 npm install
 ```
 
-Cette commande installe les dépendances nécessaires au projet.
-
-### Construction du projet
+### Construction
 
 ```bash
 make build
@@ -64,205 +157,402 @@ make build
 
 Cette commande :
 
-1. Installe les dépendances avec `npm.cmd ci`.
-2. Exécute le script `build.js`.
-3. Génère l'artefact `dist/index.html` à partir de `frontend/index.html`.
+1. Installe les dépendances.
+2. Exécute `build.js`.
+3. Génère `dist/index.html` à partir de `frontend/index.html`.
 
-L'artefact généré a été vérifié localement :
+Dans l'environnement Windows du TD2, le Makefile utilise `npm.cmd ci`.
 
-- **Chemin relatif :** `dist/index.html`
-- **Taille mesurée :** 1 019 octets.
+Artefact vérifié lors du TD2 :
 
-La commande `npm.cmd ci` est utilisée pour l'environnement Windows du TD 2.
+- Chemin : `dist/index.html`
+- Taille mesurée : 1 019 octets.
 
-### Exécution des tests
+### Tests JavaScript
 
 ```bash
 make test
 ```
 
-Cette commande exécute trois tests automatisés avec Node.js Test Runner et vérifie la qualité du code JavaScript avec ESLint.
-
-Résultats obtenus :
+Résultats documentés du TD2 :
 
 - 3 tests exécutés.
 - 3 tests réussis.
-- 0 test échoué.
-- ESLint exécuté sans erreur.
+- 0 échec.
+- ESLint sans erreur après correction.
 
 Les tests vérifient :
 
-1. L'existence du fichier HTML de GestiTaches.
-2. La présence du formulaire de création de tâche.
-3. La présence de la section contenant la liste des tâches.
+1. L'existence du fichier HTML.
+2. La présence du formulaire de création.
+3. La présence de la section de liste des tâches.
 
-### Nettoyage des fichiers générés
+### Nettoyage
 
 ```bash
 make clean
 ```
 
-Cette commande supprime le dossier `dist/` et son contenu.
-
 ### Qualité du code
 
-Le projet utilise :
+EditorConfig assure l'uniformité du formatage.
 
-- **EditorConfig** pour uniformiser le format des fichiers.
-- **ESLint** pour vérifier le code JavaScript.
-- **Node.js Test Runner** pour exécuter les tests automatisés.
+ESLint vérifie le code JavaScript.
 
-Les dossiers `dist/` et `node_modules/` sont exclus du dépôt Git grâce au fichier `.gitignore`.
+Une variable inutilisée a été ajoutée temporairement pour démontrer la règle `no-unused-vars`.
 
-Une vérification avec ESLint a également été réalisée dans le cadre du TD 2.
+Après suppression de cette variable, ESLint n'a plus signalé d'erreur.
 
-Une variable inutilisée a été ajoutée temporairement dans `build.js` pour démontrer la détection de la règle `no-unused-vars`.
+### Audit npm
 
-ESLint a détecté une erreur. Après suppression de la variable, une nouvelle exécution du linter n'a signalé aucune erreur.
-
-Cette démonstration a été réalisée sur une branche temporaire, puis le fichier original a été restauré.
-
-### Vérification des dépendances
-
-Un audit npm a été effectué.
-
-Résultats :
+Résultats documentés lors du TD2 :
 
 - Aucune vulnérabilité détectée dans les dépendances de production.
-- Trois vulnérabilités modérées signalées dans les dépendances de développement au moment de la vérification.
+- Trois vulnérabilités modérées dans les dépendances de développement.
 
-Ces vulnérabilités restent à examiner séparément.
+Ces résultats sont historiques et ne constituent pas un nouvel audit.
 
-### Limites actuelles
+---
 
-Les tests automatisés vérifient uniquement la structure HTML de l'application.
+## 6. TD2 — Portée et backlog
 
-L'enregistrement, la modification, la suppression et l'affichage dynamique des tâches ne sont pas encore implémentés.
-
-Ces fonctionnalités seront développées dans les prochaines étapes.
-
-## Portée du projet - TD 2
-
-### Objectif du projet
-
-GestiTaches est une application web destinée à permettre aux utilisateurs de gérer leurs tâches personnelles.
-
-L'application doit permettre de créer, consulter, modifier, supprimer et organiser les tâches.
-
-### Fonctionnalités incluses
-
-Le périmètre du projet comprend huit fonctionnalités principales.
+L'application GestiTaches possède huit fonctionnalités planifiées.
 
 | Priorité | Fonctionnalité | Issue | Sprint |
-|----------|----------------|-------|--------|
+|---|---|---|---|
 | Haute | Créer une tâche | #5 | Sprint 1 |
-| Haute | Afficher la liste des tâches | #6 | Sprint 1 |
+| Haute | Afficher les tâches | #6 | Sprint 1 |
 | Haute | Modifier une tâche | #9 | Sprint 1 |
-| P1 | Consulter les détails d'une tâche | #10 | Sprint 1 |
-| P2 | Marquer une tâche comme terminée | #7 | Sprint 2 |
+| P1 | Consulter les détails | #10 | Sprint 1 |
+| P2 | Marquer comme terminée | #7 | Sprint 2 |
 | P2 | Supprimer une tâche | #8 | Sprint 2 |
-| P2 | Filtrer les tâches par statut | #11 | Sprint 2 |
-| P2 | Rechercher une tâche par titre | #12 | Sprint 2 |
+| P2 | Filtrer par statut | #11 | Sprint 2 |
+| P2 | Rechercher par titre | #12 | Sprint 2 |
 
-Les issues #5, #6 et #9 sont les trois fonctionnalités considérées comme les plus prioritaires. Elles possèdent le label `priorité : haute` dans GitHub.
-
-Les autres fonctionnalités sont organisées selon leur sprint de développement.
-
-### Organisation du développement
-
-**Sprint 1 : Fonctionnalités principales**
+### Sprint 1
 
 - Créer une tâche.
-- Afficher la liste des tâches.
+- Afficher les tâches.
 - Modifier une tâche.
-- Consulter les détails d'une tâche.
+- Consulter les détails.
 
-**Sprint 2 : Finalisation et tests**
+### Sprint 2
 
-- Marquer une tâche comme terminée.
+- Terminer une tâche.
 - Supprimer une tâche.
-- Filtrer les tâches par statut.
-- Rechercher une tâche par titre.
+- Filtrer les tâches.
+- Rechercher par titre.
 - Finaliser les tests et la documentation.
 
 ### Gestion du backlog
 
-Le backlog est organisé dans GitHub Projects.
+Les issues sont organisées dans GitHub Projects.
 
-Chaque issue comprend :
+Elles comprennent notamment :
 
-- Une description de la fonctionnalité.
-- Une justification de son utilité.
-- Une user story.
-- Des critères d'acceptation vérifiables.
-- Une solution technique proposée.
-- Un responsable.
-- Un jalon de sprint.
-- Un statut de suivi.
+- Description.
+- User story.
+- Critères d'acceptation.
+- Priorité.
+- Solution technique proposée.
+- Responsable.
+- Sprint.
+- Statut.
 
-Les huit user stories ont été examinées dans le cadre du TD 2.
+### Fonctionnalités exclues
 
-Les trois fonctionnalités prioritaires ont été placées en tête du tableau GitHub Projects.
-
-### Fonctionnalités exclues du périmètre
-
-Les fonctionnalités suivantes ne sont pas prévues pour cette première version :
-
-- Authentification des utilisateurs.
-- Gestion des équipes et des rôles.
+- Authentification.
+- Gestion d'équipes.
 - Notifications automatiques.
 - Application mobile native.
 - Synchronisation avec un calendrier externe.
 
-### État actuel du projet
+### Limites du frontend
 
-L'interface HTML de base est créée.
+Les tests JavaScript actuels documentés vérifient la structure HTML.
 
-Le système de build permet d'installer les dépendances et de générer l'artefact HTML.
+Les fonctionnalités dynamiques complètes de gestion des tâches ne sont pas encore considérées comme livrées.
 
-Les trois tests automatisés de structure fonctionnent et ESLint est configuré.
+---
 
-Le backlog contient huit user stories documentées et priorisées.
+## 7. Historique GitHub
 
-Les fonctionnalités dynamiques de gestion des tâches restent à développer.
+### TD2
 
-## Suivi GitHub - TD 2
+Pull Requests fusionnées :
 
-Le travail du TD 2 a été intégré à la branche principale `main` au moyen de Pull Requests.
+- PR #18 : build, tests et qualité du code.
+- PR #19 : amélioration du Makefile.
 
-- Pull Request #18 : configuration du build, des tests et de la qualité du code.
-- Pull Request #19 : amélioration du Makefile pour installer les dépendances pendant le build.
+### Documentation du projet de session
 
-Les deux Pull Requests ont été fusionnées avec succès.
+La PR #45 a ajouté les documents de suivi, de cadrage et de vérification du projet.
 
-### Liens du projet
+### API REST et PostgreSQL
 
-- Dépôt GitHub : https://github.com/The1bain/GestiTaches
-- Backlog GitHub Projects : https://github.com/users/The1bain/projects/1/views/2
-- Pull Request #18 : https://github.com/The1bain/GestiTaches/pull/18
-- Pull Request #19 : https://github.com/The1bain/GestiTaches/pull/19
+La Pull Request #46 :
 
+`feat: ajouter API REST et persistance PostgreSQL`
 
-## Lancer en local avec Docker
+a été fusionnée dans `main`.
+
+Elle comprend notamment :
+
+- Les opérations REST de gestion des équipements.
+- Le dépôt JDBC PostgreSQL.
+- Les tests JUnit et Mockito.
+- Les tests d'intégration PostgreSQL.
+- La configuration CI PostgreSQL.
+- Les rapports JaCoCo et CycloneDX.
+
+Lien :
+
+https://github.com/The1bain/GestiTaches/pull/46
+
+---
+
+## 8. Module PrêtMatériel
+
+### Objectif
+
+PrêtMatériel permet de gérer les équipements et les opérations de prêt.
+
+### Modèle de matériel
+
+Un matériel possède :
+
+- Un identifiant.
+- Un nom.
+- Un statut.
+
+Les statuts possibles sont :
+
+| Statut | Signification |
+|---|---|
+| DISPONIBLE | Matériel disponible |
+| EMPRUNTE | Matériel emprunté |
+| EN_REPARATION | Matériel en réparation |
+
+### Service métier
+
+Le projet comprend `ServicePret.java`, chargé notamment des opérations d'emprunt et de retour.
+
+Des tests unitaires et un test d'intégration existant vérifient une partie des règles métier.
+
+### Gestion des équipements
+
+L'API permet :
+
+- L'ajout d'un équipement.
+- La consultation des équipements.
+- La consultation par identifiant.
+- La modification du nom.
+- La suppression contrôlée.
+
+Un matériel emprunté ou en réparation ne peut pas être supprimé par l'API.
+
+---
+
+## 9. API REST Spring Boot
+
+### Configuration
+
+Application :
+
+`PretMaterielApplication.java`
+
+Contrôleur :
+
+`MaterielController.java`
+
+Port configuré par défaut :
+
+`8081`
+
+URL de base :
+
+`http://localhost:8081/api/materiels`
+
+### Endpoints
+
+| Méthode | Endpoint | Fonction |
+|---|---|---|
+| GET | /api/materiels | Lister les équipements |
+| GET | /api/materiels/{id} | Consulter un équipement |
+| POST | /api/materiels | Ajouter un équipement |
+| PUT | /api/materiels/{id} | Modifier un équipement |
+| DELETE | /api/materiels/{id} | Supprimer un équipement |
+
+### Principaux codes HTTP
+
+| Code | Signification |
+|---|---|
+| 200 | Requête réussie |
+| 201 | Équipement créé |
+| 204 | Suppression réussie |
+| 400 | Données invalides |
+| 404 | Équipement introuvable |
+| 409 | Conflit métier |
+
+### Exemple POST
+
+Requête :
+
+```json
+{
+  "id": "M100",
+  "nom": "Ordinateur Lenovo"
+}
+```
+
+Réponse attendue :
+
+```json
+{
+  "id": "M100",
+  "nom": "Ordinateur Lenovo",
+  "statut": "DISPONIBLE"
+}
+```
+
+### Exemple PUT
+
+Endpoint :
+
+`PUT /api/materiels/M100`
+
+Corps :
+
+```json
+{
+  "nom": "Ordinateur Lenovo ThinkPad"
+}
+```
+
+### Suppression
+
+Endpoint :
+
+`DELETE /api/materiels/M100`
+
+La suppression est autorisée uniquement si le matériel est disponible.
+
+Les contrôles reposent actuellement sur le statut de l'équipement.
+
+---
+
+## 10. Persistance PostgreSQL
+
+### Infrastructure
+
+La base de données utilise PostgreSQL 16.
+
+Le service Docker Compose est nommé :
+
+`db`
+
+Les données PostgreSQL sont conservées dans le volume :
+
+`db-data`
+
+### Table materiels
+
+La table comprend :
+
+| Colonne | Type |
+|---|---|
+| id | VARCHAR(100) |
+| nom | VARCHAR(255) |
+| statut | VARCHAR(30) |
+
+L'identifiant est la clé primaire.
+
+Le statut est limité à :
+
+- DISPONIBLE
+- EMPRUNTE
+- EN_REPARATION
+
+### Dépôt JDBC
+
+Classe :
+
+`PostgresMaterielRepository.java`
+
+Cette classe implémente `MaterielRepository`.
+
+Les opérations SQL permettent :
+
+- La recherche par identifiant.
+- La sauvegarde.
+- La liste des équipements.
+- La suppression.
+
+L'enregistrement utilise `INSERT ... ON CONFLICT DO UPDATE`.
+
+### Persistance vérifiée
+
+L'équipement suivant a été enregistré dans PostgreSQL :
+
+```text
+ID     : M100
+Nom    : Ordinateur Lenovo
+Statut : DISPONIBLE
+```
+
+Après redémarrage de Spring Boot, il a été retrouvé par l'API REST.
+
+Cela confirme la persistance des équipements indépendamment du processus Java.
+
+### Limite
+
+La persistance PostgreSQL des équipements est opérationnelle.
+
+Le stockage complet des prêts dans PostgreSQL reste à évaluer et à développer si nécessaire.
+
+---
+
+## 11. Configuration Spring Boot
+
+Fichier :
+
+`src/main/resources/application.properties`
+
+Les paramètres de connexion utilisent des variables d'environnement :
+
+```properties
+spring.application.name=pretmateriel
+
+server.port=${SERVER_PORT:8081}
+
+spring.datasource.url=${SPRING_DATASOURCE_URL}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+
+spring.datasource.driver-class-name=org.postgresql.Driver
+```
+
+Les identifiants réels PostgreSQL ne doivent pas être inscrits dans le dépôt Git.
+
+Le fichier `.env` local est ignoré par Git.
+
+---
+
+## 12. Docker et exécution locale
 
 ### Prérequis
 
-- Docker Desktop installé et démarré
-- Docker Compose disponible
+- Docker Desktop
+- Docker Compose
+- Git
 
-### Démarrer l'application
+### Démarrer l'infrastructure Docker
 
-Depuis la racine du projet, exécuter :
+Depuis la racine :
 
 ```bash
 docker compose up -d --build
 ```
-
-### Accéder à l'application
-
-Ouvrir dans le navigateur :
-
-http://localhost:8080
 
 ### Vérifier les conteneurs
 
@@ -270,46 +560,343 @@ http://localhost:8080
 docker compose ps
 ```
 
-### Consulter les journaux
+### Application web
+
+Adresse :
+
+http://localhost:8080
+
+Le service web Docker fournit le frontend.
+
+### API Spring Boot
+
+Adresse :
+
+http://localhost:8081/api/materiels
+
+L'API est lancée séparément du service web Docker.
+
+Son démarrage nécessite :
+
+- Une connexion PostgreSQL accessible.
+- Les paramètres JDBC.
+- L'accès au réseau Docker de PostgreSQL.
+
+### Consulter les journaux Docker
 
 ```bash
 docker compose logs
 ```
 
-### Arrêter l'application
+### Arrêter l'infrastructure
 
 ```bash
 docker compose down
 ```
 
-### Documentation
+Ne pas utiliser `docker compose down -v` si les données PostgreSQL doivent être conservées.
 
-Consulter le fichier `DOCKER.md` pour les explications et les commandes supplémentaires.
+Pour davantage de détails, consulter `DOCKER.md`.
 
-## TD5 — Release Candidate v1.0.0-rc.1
+---
+
+## 13. Tests Java et Maven
+
+### Tests unitaires
+
+Les tests utilisent :
+
+- JUnit 5
+- Mockito
+- Maven Surefire
+
+Classes de test :
+
+- `ServicePretTest.java`
+- `MaterielControllerTest.java`
+- `PostgresMaterielRepositoryTest.java`
+
+Les tests couvrent notamment :
+
+- Les règles d'emprunt et de retour.
+- La consultation des équipements.
+- L'ajout et la modification.
+- Les refus de suppression.
+- Les opérations JDBC avec un dépôt simulé.
+
+### Tests d'intégration
+
+Les tests d'intégration sont exécutés avec Maven Failsafe.
+
+Classes présentes :
+
+- `ServicePretIT.java`
+- `PostgresMaterielRepositoryIT.java`
+
+Le test PostgreSQL vérifie :
+
+1. La sauvegarde d'un équipement.
+2. Sa récupération.
+3. La mise à jour de son nom et de son statut.
+4. Sa présence dans la liste.
+5. Sa suppression.
+6. La confirmation de son absence.
+
+Les données créées par le test sont isolées au moyen d'un identifiant unique et supprimées à la fin.
+
+### Exécuter les tests unitaires
+
+```bash
+mvn clean test
+```
+
+### Vérification complète
+
+```bash
+mvn clean verify
+```
+
+La vérification complète comprend :
+
+- Compilation.
+- Tests unitaires.
+- Tests d'intégration.
+- Couverture JaCoCo.
+- Génération du SBOM.
+
+Le test d'intégration PostgreSQL nécessite une base disponible et les variables `SPRING_DATASOURCE_*`.
+
+### Résultats validés
+
+Lors de la phase finale du développement :
+
+- 26 tests unitaires existants ont été validés avant l'ajout des nouveaux tests JDBC.
+- Les nouveaux tests JDBC ont été ajoutés et exécutés.
+- Le test d'intégration PostgreSQL a réussi.
+- La commande Maven `clean verify` a produit `BUILD SUCCESS` avec la configuration PostgreSQL.
+
+Le nombre exact de tests total doit être relevé dans les rapports Maven de la dernière exécution.
+
+---
+
+## 14. Couverture JaCoCo
+
+Le projet utilise JaCoCo pour mesurer la couverture des tests Java.
+
+Seuils configurés :
+
+| Indicateur | Minimum |
+|---|---|
+| Couverture des lignes | 80 % |
+| Couverture des branches | 70 % |
+
+Après l'ajout initial de la persistance JDBC, la couverture des lignes était descendue à 75 %.
+
+Des tests supplémentaires ont été créés pour `PostgresMaterielRepository`.
+
+La vérification Maven complète a ensuite réussi sans abaisser les seuils JaCoCo.
+
+### Rapport
+
+Le rapport HTML est disponible après exécution de Maven :
+
+`target/site/jacoco/index.html`
+
+---
+
+## 15. GitHub Actions
+
+Le pipeline CI est défini dans :
+
+`.github/workflows/ci.yml`
+
+Il est déclenché sur :
+
+- Les pushes vers `main`.
+- Les Pull Requests ciblant `main`.
+
+### Environnement CI
+
+- Ubuntu
+- Java 17
+- Maven
+- PostgreSQL 16
+
+### Vérifications
+
+1. Récupération du dépôt.
+2. Installation de Java 17.
+3. Démarrage de PostgreSQL.
+4. Création de la table `materiels`.
+5. Exécution de `mvn clean verify`.
+6. Publication du rapport JaCoCo.
+7. Publication du SBOM CycloneDX.
+
+La base PostgreSQL utilisée par GitHub Actions est temporaire et indépendante de la base locale.
+
+Le job conserve le nom :
+
+`Tests Maven et JaCoCo`
+
+Ce nom correspond au contrôle attendu par la configuration GitHub.
+
+Le pipeline actualisé a été exécuté avec succès lors de la Pull Request #46.
+
+---
+
+## 16. CycloneDX et Dependabot
+
+### CycloneDX
+
+Le plugin CycloneDX génère les inventaires de composants logiciels.
+
+Artefacts Maven :
+
+- `target/bom.json`
+- `target/bom.xml`
+
+Ces fichiers peuvent être publiés dans les artefacts GitHub Actions.
+
+Le dossier `sbom/` contient également les inventaires conservés dans le cadre des travaux précédents.
+
+### Dependabot
+
+Dependabot surveille les dépendances associées à :
+
+- Maven
+- npm
+- Docker
+
+Les alertes de sécurité doivent être consultées et traitées séparément.
+
+---
+
+## 17. TD5 — Release Candidate
+
+### Version
+
+La documentation historique du TD5 concernait :
+
+`v1.0.0-rc.1`
+
+Le projet Maven utilise maintenant :
+
+`1.0.0-rc.3`
 
 ### Vérification de santé
-Endpoint : http://localhost:8080/actuator/health
 
-Réponse : {"status":"UP"}
+Endpoint documenté pour le frontend Docker :
 
-Limitation : la réponse est statique et ne vérifie pas PostgreSQL.
+http://localhost:8080/actuator/health
 
-### Tests Java
-15 tests Maven réussis, sans échec.
+Réponse :
 
-### Journalisation
-Les logs JSON des créations et retours de prêts ont été vérifiés pendant les tests Maven.
+```json
+{
+  "status": "UP"
+}
+```
 
-### Sécurité
-Le fichier .env est ignoré par Git.
+Cette réponse était statique lors du TD5 et ne validait pas PostgreSQL.
 
-### Dépendances
-Dependabot surveille Maven, npm et Docker.
+### Tests historiques TD5
 
-Le dossier sbom contient les inventaires CycloneDX Maven.
+- 15 tests Java réussis.
+- Journalisation JSON des prêts vérifiée.
+- Configuration de Dependabot.
+- Production des inventaires CycloneDX.
 
-### Documentation
-- RELEASE.md : vérifications et réponses du TD5.
-- CHANGELOG.md : changements et limitations.
-- DOCKER.md : configuration Docker.
+### Documentation TD5
+
+- `RELEASE.md`
+- `CHANGELOG.md`
+- `DOCKER.md`
+
+Les résultats ci-dessus représentent l'état du TD5 au moment de sa réalisation.
+
+---
+
+## 18. Documentation du projet de session
+
+Le dossier `docs/` contient les documents de cadrage, de suivi et de livraison.
+
+Documents :
+
+- `cadrage.md`
+- `livrable-2.md`
+- `livrable-3.md`
+- `checklist-livraison.md`
+- `retrospective.md`
+- `utilisation-ia.md`
+
+Le dossier `docs/captures/` contient les captures des pipelines CI réussi et échoué.
+
+Les documents historiques peuvent contenir des limitations qui ont été corrigées depuis leur rédaction.
+
+---
+
+## 19. État actuel et limitations
+
+### Fonctionnalités vérifiées
+
+- API REST de gestion des équipements.
+- Opérations GET, POST, PUT et DELETE.
+- Gestion des trois statuts d'équipements.
+- Persistance PostgreSQL.
+- Conservation des équipements après redémarrage.
+- Tests JUnit et Mockito.
+- Tests d'intégration JDBC/PostgreSQL.
+- Vérification JaCoCo.
+- Génération CycloneDX.
+- Intégration GitHub Actions.
+- Fusion de la Pull Request #46.
+
+### Fonctionnalités restantes ou à compléter
+
+- Fonctionnalités dynamiques de gestion des tâches GestiTaches.
+- Exposition REST complète de la gestion des prêts.
+- Persistance PostgreSQL de l'ensemble des prêts.
+- Tests HTTP supplémentaires pour les scénarios limites.
+- Validation exhaustive des exigences de livraison.
+
+Le projet distingue les fonctionnalités vérifiées des fonctionnalités encore en développement.
+
+---
+
+## 20. Liens utiles
+
+### Dépôt
+
+https://github.com/The1bain/GestiTaches
+
+### Backlog
+
+https://github.com/users/The1bain/projects/1/views/2
+
+### Pull Requests
+
+- TD2 — PR #18 :
+  https://github.com/The1bain/GestiTaches/pull/18
+
+- TD2 — PR #19 :
+  https://github.com/The1bain/GestiTaches/pull/19
+
+- Documentation du projet — PR #45 :
+  https://github.com/The1bain/GestiTaches/pull/45
+
+- API REST et PostgreSQL — PR #46 :
+  https://github.com/The1bain/GestiTaches/pull/46
+
+---
+
+## 21. Conclusion
+
+GestiTaches a permis de mettre en pratique la gestion de projet logiciel avec GitHub, la planification des fonctionnalités, les Pull Requests, le développement Java et les tests automatisés.
+
+Le module PrêtMatériel dispose maintenant d'une API REST Spring Boot et d'une persistance PostgreSQL pour les équipements.
+
+Les vérifications locales et les tests d'intégration ont confirmé le bon fonctionnement des opérations principales développées.
+
+La démarche repose également sur l'intégration continue, la mesure de couverture, la gestion des dépendances et la documentation des limites.
+
+Les développements restant à réaliser sont identifiés afin de poursuivre le projet de manière structurée.
