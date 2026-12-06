@@ -34,6 +34,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const titre = document.createElement("strong");
       titre.textContent = tache.titre;
       element.appendChild(titre);
+        
+const statut = document.createElement("span");
+
+statut.textContent = tache.terminee
+  ? " — Terminée"
+  : " — À faire";
+
+element.appendChild(statut);
+
 
       if (tache.description) {
         const description = document.createElement("p");
