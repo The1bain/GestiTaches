@@ -1,0 +1,92 @@
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const formulaire = document.getElementById("form-tache");
+  const liste = document.getElementById("liste-taches");
+  const messageVide = document.getElementById("message-vide");
+
+  const CLE_STOCKAGE = "gestitaches.taches";
+
+  function chargerTaches() {
+    try {
+      const donnees = JSON.parse(
+        localStorage.getItem(CLE_STOCKAGE) || "[]"
+      );
+      return Array.isArray(donnees) ? donnees : [];
+    } catch {
+      return [];
+    }
+  }
+
+  let taches = chargerTaches();
+
+  function enregistrerTaches() {
+    localStorage.setItem(CLE_STOCKAGE, JSON.stringify(taches));
+  }
+
+  function afficherTaches() {
+    liste.replaceChildren();
+
+    taches.forEach((tache) => {
+      const element = document.createElement("li");
+
+      const titre = document.createElement("strong");
+      titre.textContent = tache.titre;
+      element.appendChild(titre);
+
+      if (tache.description) {
+        const description = document.createElement("p");
+        description.textContent = tache.description;
+        element.appendChild(description);
+      }
+
+      if (tache.date) {
+        const echeance = document.createElement("small");
+        echeance.textContent = "Échéance : " + tache.date;
+        element.appendChild(echeance);
+      }
+
+      liste.appendChild(element);
+    });
+
+    messageVide.hidden = taches.length > 0;
+  }
+
+  formulaire.addEventListener("submit", (evenement) => {
+    evenement.preventDefault();
+
+    const titre = document.getElementById("titre").value.trim();
+    const description = document
+      .getElementById("description").value.trim();
+    const date = document.getElementById("date").value;
+
+    if (!titre) {
+      alert("Le titre de la tâche est obligatoire.");
+      return;
+    }
+
+    const nouvelleTache = {
+      id: crypto.randomUUID(),
+      titre,
+      description,
+      date,
+      terminee: false
+    };
+
+    taches.push(nouvelleTache);
+
+    try {
+      enregistrerTaches();
+    } catch {
+      taches.pop();
+      alert("Impossible d'enregistrer la tâche.");
+      return;
+    }
+
+    afficherTaches();
+    formulaire.reset();
+  });
+
+  afficherTaches();
+});
