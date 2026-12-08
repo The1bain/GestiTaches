@@ -64,16 +64,69 @@ document.addEventListener("DOMContentLoaded", () => {
         element.appendChild(boutonTerminer);
       }
 
+      // Modifier une tâche
+      const boutonModifier = document.createElement("button");
+      boutonModifier.textContent = "Modifier";
+
+      boutonModifier.addEventListener("click", () => {
+        const nouveauTitre = prompt(
+          "Modifier le titre :", tache.titre
+        );
+
+        if (nouveauTitre === null) return;
+
+        if (!nouveauTitre.trim()) {
+          alert("Le titre ne peut pas être vide.");
+          return;
+        }
+
+        const nouvelleDescription = prompt(
+          "Modifier la description :", tache.description || ""
+        );
+
+        if (nouvelleDescription === null) return;
+
+        const nouvelleDate = prompt(
+          "Modifier la date (AAAA-MM-JJ) :", tache.date || ""
+        );
+
+        if (nouvelleDate === null) return;
+
+        if (nouvelleDate &&
+            !/^\d{4}-\d{2}-\d{2}$/.test(nouvelleDate)) {
+          alert("Format de date invalide.");
+          return;
+        }
+
+        const anciennesValeurs = {
+          titre: tache.titre,
+          description: tache.description,
+          date: tache.date
+        };
+
+        tache.titre = nouveauTitre.trim();
+        tache.description = nouvelleDescription.trim();
+        tache.date = nouvelleDate;
+
+        try {
+          enregistrerTaches();
+        } catch {
+          Object.assign(tache, anciennesValeurs);
+          alert("Impossible d'enregistrer les modifications.");
+          return;
+        }
+
+        afficherTaches();
+      });
+
+      element.appendChild(boutonModifier);
+
       // Supprimer une tâche avec confirmation
       const boutonSupprimer = document.createElement("button");
       boutonSupprimer.textContent = "Supprimer";
 
       boutonSupprimer.addEventListener("click", () => {
-        const confirmation = confirm(
-          "Voulez-vous vraiment supprimer cette tâche ?"
-        );
-
-        if (!confirmation) {
+        if (!confirm("Voulez-vous vraiment supprimer cette tâche ?")) {
           return;
         }
 
