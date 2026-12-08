@@ -43,6 +43,29 @@ statut.textContent = tache.terminee
 
 element.appendChild(statut);
 
+        
+if (!tache.terminee) {
+  const bouton = document.createElement("button");
+  bouton.textContent = "Terminer";
+
+  bouton.addEventListener("click", () => {
+    tache.terminee = true;
+
+    try {
+      enregistrerTaches();
+    } catch {
+      tache.terminee = false;
+      alert("Impossible d'enregistrer le statut.");
+      return;
+    }
+
+    afficherTaches();
+  });
+
+  element.appendChild(bouton);
+}
+
+
 
       if (tache.description) {
         const description = document.createElement("p");
