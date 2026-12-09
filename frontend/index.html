@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -31,14 +32,24 @@
         <button type="submit">Ajouter la tâche</button>
     </form>
 
-   <h2>Liste des tâches</h2>
+    <h2>Liste des tâches</h2>
 
-<ul id="liste-taches"></ul>
+    <label for="filtre-statut">Filtrer les tâches :</label>
+    <select id="filtre-statut">
+        <option value="toutes">Toutes</option>
+        <option value="encours">En cours</option>
+        <option value="terminees">Terminées</option>
+    </select>
 
-<p id="message-vide">Aucune tâche enregistrée pour le moment.</p>
-    
-<script src="app.js" defer></script>
+    <br><br>
 
+    <ul id="liste-taches"></ul>
+
+    <p id="message-vide">
+        Aucune tâche enregistrée pour le moment.
+    </p>
+
+    <script src="app.js" defer></script>
 
 </body>
 </html>
