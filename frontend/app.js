@@ -25,6 +25,51 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem(CLE_STOCKAGE, JSON.stringify(taches));
   }
 
+  function afficherDetails(tache) {
+    liste.hidden = true;
+    messageVide.hidden = true;
+
+    const anciensDetails = document.getElementById("details-tache");
+    if (anciensDetails) anciensDetails.remove();
+
+    const details = document.createElement("div");
+    details.id = "details-tache";
+
+    const titre = document.createElement("h3");
+    titre.textContent = tache.titre;
+
+    const description = document.createElement("p");
+    description.textContent =
+      "Description : " + (tache.description || "Aucune description");
+
+    const echeance = document.createElement("p");
+    echeance.textContent =
+      "Échéance : " + (tache.date || "Non définie");
+
+    const statut = document.createElement("p");
+    statut.textContent =
+      "Statut : " + (tache.terminee ? "Terminée" : "À faire");
+
+    const boutonRetour = document.createElement("button");
+    boutonRetour.textContent = "Retour";
+
+    boutonRetour.addEventListener("click", () => {
+      details.remove();
+      liste.hidden = false;
+      messageVide.hidden = taches.length > 0;
+    });
+
+    details.append(
+      titre,
+      description,
+      echeance,
+      statut,
+      boutonRetour
+    );
+
+    liste.after(details);
+  }
+
   function afficherTaches() {
     liste.replaceChildren();
 
@@ -64,6 +109,16 @@ document.addEventListener("DOMContentLoaded", () => {
         element.appendChild(boutonTerminer);
       }
 
+      // Consulter les détails
+      const boutonDetails = document.createElement("button");
+      boutonDetails.textContent = "Détails";
+
+      boutonDetails.addEventListener("click", () => {
+        afficherDetails(tache);
+      });
+
+      element.appendChild(boutonDetails);
+
       // Modifier une tâche
       const boutonModifier = document.createElement("button");
       boutonModifier.textContent = "Modifier";
@@ -92,8 +147,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (nouvelleDate === null) return;
 
-        if (nouvelleDate &&
-            !/^\d{4}-\d{2}-\d{2}$/.test(nouvelleDate)) {
+        if (
+          nouvelleDate &&
+          !/^\d{4}-\d{2}-\d{2}$/.test(nouvelleDate)
+        ) {
           alert("Format de date invalide.");
           return;
         }
