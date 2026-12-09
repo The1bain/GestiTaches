@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const formulaire = document.getElementById("form-tache");
   const liste = document.getElementById("liste-taches");
   const messageVide = document.getElementById("message-vide");
+  const filtreStatut = document.getElementById("filtre-statut");
 
   const CLE_STOCKAGE = "gestitaches.taches";
 
@@ -23,6 +24,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function enregistrerTaches() {
     localStorage.setItem(CLE_STOCKAGE, JSON.stringify(taches));
+  }
+
+  function obtenirTachesFiltrees() {
+    return taches.filter((tache) => {
+      if (filtreStatut.value === "encours") {
+        return !tache.terminee;
+      }
+
+      if (filtreStatut.value === "terminees") {
+        return tache.terminee;
+      }
+
+      return true;
+    });
   }
 
   function afficherDetails(tache) {
@@ -56,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     boutonRetour.addEventListener("click", () => {
       details.remove();
       liste.hidden = false;
-      messageVide.hidden = taches.length > 0;
+      afficherTaches();
     });
 
     details.append(
@@ -73,7 +88,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function afficherTaches() {
     liste.replaceChildren();
 
-    taches.forEach((tache) => {
+    const tachesFiltrees = obtenirTachesFiltrees();
+
+    tachesFiltrees.forEach((tache) => {
       const element = document.createElement("li");
 
       const titre = document.createElement("strong");
@@ -223,7 +240,9 @@ document.addEventListener("DOMContentLoaded", () => {
       liste.appendChild(element);
     });
 
-    messageVide.hidden = taches.length > 0;
+    if (!liste.hidden) {
+      messageVide.hidden = tachesFiltrees.length > 0;
+    }
   }
 
   // Créer une nouvelle tâche
@@ -261,6 +280,9 @@ document.addEventListener("DOMContentLoaded", () => {
     afficherTaches();
     formulaire.reset();
   });
+
+  // Actualiser la liste quand le filtre change
+  filtreStatut.addEventListener("change", afficherTaches);
 
   afficherTaches();
 });
