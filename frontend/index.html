@@ -34,6 +34,17 @@
 
     <h2>Liste des tâches</h2>
 
+    <!-- Recherche par titre -->
+    <label for="recherche-tache">Rechercher une tâche :</label>
+    <input
+        type="search"
+        id="recherche-tache"
+        placeholder="Saisir un titre..."
+    >
+
+    <br><br>
+
+    <!-- Filtrage par statut -->
     <label for="filtre-statut">Filtrer les tâches :</label>
     <select id="filtre-statut">
         <option value="toutes">Toutes</option>
@@ -43,6 +54,7 @@
 
     <br><br>
 
+    <!-- Liste des tâches -->
     <ul id="liste-taches"></ul>
 
     <p id="message-vide">
