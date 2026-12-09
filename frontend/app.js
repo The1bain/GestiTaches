@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const liste = document.getElementById("liste-taches");
   const messageVide = document.getElementById("message-vide");
   const filtreStatut = document.getElementById("filtre-statut");
+  const rechercheTache = document.getElementById("recherche-tache");
 
   const CLE_STOCKAGE = "gestitaches.taches";
 
@@ -26,17 +27,23 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem(CLE_STOCKAGE, JSON.stringify(taches));
   }
 
+  // Filtrer les tâches par statut et par titre
   function obtenirTachesFiltrees() {
+    const recherche = rechercheTache.value
+      .trim()
+      .toLocaleLowerCase("fr");
+
     return taches.filter((tache) => {
-      if (filtreStatut.value === "encours") {
-        return !tache.terminee;
-      }
+      const correspondTitre = tache.titre
+        .toLocaleLowerCase("fr")
+        .includes(recherche);
 
-      if (filtreStatut.value === "terminees") {
-        return tache.terminee;
-      }
+      const correspondStatut =
+        filtreStatut.value === "toutes" ||
+        (filtreStatut.value === "encours" && !tache.terminee) ||
+        (filtreStatut.value === "terminees" && tache.terminee);
 
-      return true;
+      return correspondTitre && correspondStatut;
     });
   }
 
@@ -242,6 +249,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!liste.hidden) {
       messageVide.hidden = tachesFiltrees.length > 0;
+
+      if (tachesFiltrees.length === 0) {
+        messageVide.textContent = rechercheTache.value.trim()
+          ? "Aucune tâche trouvée."
+          : "Aucune tâche enregistrée pour le moment.";
+      }
     }
   }
 
@@ -281,8 +294,11 @@ document.addEventListener("DOMContentLoaded", () => {
     formulaire.reset();
   });
 
-  // Actualiser la liste quand le filtre change
+  // Actualiser la liste lorsque le filtre change
   filtreStatut.addEventListener("change", afficherTaches);
+
+  // Rechercher automatiquement pendant la saisie
+  rechercheTache.addEventListener("input", afficherTaches);
 
   afficherTaches();
 });
