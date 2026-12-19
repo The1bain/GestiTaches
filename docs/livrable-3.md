@@ -1,34 +1,29 @@
-
 # Livrable 3 — Docker, PostgreSQL et déploiement
 
 ## Projet
 
 - Cours : INF1763
-- Projet : GestiTaches / PrêtMatériel
+- Projet : GestiTaches
 - Dépôt : https://github.com/The1bain/GestiTaches
 - Organisation : travail individuel autorisé par le professeur
 
 ## 1. Objectif
 
-Ce livrable vise à préparer un environnement de déploiement
-reproductible avec Docker Compose et PostgreSQL.
+Ce livrable vise à mettre en place et à vérifier un environnement de déploiement reproductible avec Docker Compose et PostgreSQL.
 
-Les vérifications portent sur le démarrage des services,
-l'accessibilité de l'application Web, l'état des conteneurs
-et la persistance des données.
+Les vérifications portent sur le démarrage des services, l'accessibilité de l'application Web, le fonctionnement du backend, l'état des conteneurs et la persistance des données PostgreSQL.
 
 ## 2. Architecture Docker
 
-Le fichier `compose.yml` définit deux services :
+L'environnement Docker Compose utilisé pour la démonstration comprend trois services :
 
+- `web` : interface Web servie par Nginx, accessible sur le port 8080.
+- `backend` : application Java Spring Boot, accessible sur le port 8081.
 - `db` : base de données PostgreSQL 16.
-- `web` : application Web servie par Nginx.
 
-La configuration Docker permet de démarrer les services
-et d'exposer l'interface Web sur le port 8080.
+Docker Compose permet de gérer les différents conteneurs à partir d'un même environnement.
 
-La présence de ces deux services ne garantit pas à elle seule
-la communication entre l'application Web et PostgreSQL.
+Le démarrage de ces services ne garantit pas à lui seul que toutes les fonctionnalités de l'application communiquent correctement avec PostgreSQL.
 
 ## 3. Démarrage des services
 
@@ -43,14 +38,21 @@ docker compose ps
 
 Résultats observés :
 
-- Le conteneur `gestitaches-db-1` est démarré.
-- PostgreSQL indique un état `healthy`.
 - Le conteneur `gestitaches-web-1` est démarré.
-- L'application Web est exposée sur le port 8080.
+- Le conteneur `gestitaches-backend-1` est démarré et présente un état `healthy`.
+- Le conteneur `gestitaches-db-1` est démarré et présente un état `healthy`.
+- L'application Web est accessible sur le port 8080.
+- Le backend est accessible sur le port 8081.
+
+Ces résultats confirment le fonctionnement de base de l'environnement Docker Compose.
 
 ## 4. Vérification de l'application Web
 
-La commande suivante a été exécutée :
+L'application est accessible dans un navigateur à l'adresse :
+
+http://localhost:8080
+
+Une requête HTTP a également été utilisée pour vérifier la réponse du serveur :
 
 ```powershell
 Invoke-WebRequest http://localhost:8080 -UseBasicParsing | Select-Object StatusCode
@@ -64,54 +66,57 @@ StatusCode
 200
 ```
 
-Le code HTTP 200 confirme que le serveur Web répond
-correctement à cette requête.
+Le code HTTP 200 confirme que le serveur Web répond correctement.
 
-Il ne démontre pas à lui seul le fonctionnement
-des fonctionnalités métier.
+L'interface GestiTaches présente notamment un formulaire de création de tâches.
 
-## 5. Vérification de l'endpoint de santé
+Toutefois, l'accessibilité de cette interface ne suffit pas à confirmer le fonctionnement de l'ensemble des fonctionnalités métier ni leur persistance en base de données.
 
-Commande utilisée :
+## 5. Vérification du backend Spring Boot
 
-```powershell
-Invoke-RestMethod http://localhost:8080/actuator/health
+Le backend est accessible à l'adresse :
+
+http://localhost:8081
+
+Son endpoint de santé a été consulté à l'adresse :
+
+http://localhost:8081/actuator/health
+
+Résultat observé :
+
+```json
+{
+  "status": "UP"
+}
 ```
 
-Résultat :
+Cette réponse confirme que le service backend répond à la requête de vérification.
 
-```text
-status
-------
-UP
-```
+Elle ne démontre pas à elle seule le bon fonctionnement de l'intégration avec PostgreSQL.
 
-L'endpoint de santé répond correctement.
-
-Cependant, il s'agit actuellement d'un fichier JSON
-statique servi par Nginx.
-
-Il ne vérifie pas la disponibilité réelle de PostgreSQL.
-
-Cette limitation est documentée dans l'issue GitHub #39.
+Les vérifications concernant la disponibilité réelle de la base de données et le fonctionnement complet de l'API REST restent distinctes de ce contrôle.
 
 ## 6. Vérification de PostgreSQL
 
-Les journaux PostgreSQL ont confirmé que le serveur
-était prêt à accepter des connexions.
+Les journaux du conteneur PostgreSQL ont été consultés dans Docker Desktop.
 
-Une requête SQL a également été exécutée avec succès
-depuis le conteneur `db` à l'aide de `psql`.
+Ils indiquent notamment :
 
-Cette vérification confirme l'accessibilité de PostgreSQL
-depuis son propre conteneur.
+```text
+database system is ready to accept connections
+```
+
+Une requête SQL a également été exécutée avec succès depuis le conteneur `db` à l'aide de `psql` lors des tests du livrable.
+
+Ces vérifications confirment le fonctionnement du serveur PostgreSQL et son accessibilité depuis son propre conteneur.
+
+Elles ne prouvent pas, à elles seules, que toutes les opérations métier de GestiTaches utilisent correctement cette base.
 
 ## 7. Test de persistance des données
 
 ### 7.1 Création d'une donnée de test
 
-Une table temporaire nommée `test_persistance_td`
-a été créée dans PostgreSQL.
+Une table de test nommée `test_persistance_td` a été créée dans PostgreSQL.
 
 Une ligne a ensuite été insérée :
 
@@ -121,7 +126,7 @@ id | message
 1  | test_persistance_ok
 ```
 
-L'insertion a retourné :
+Résultat de l'insertion :
 
 ```text
 INSERT 0 1
@@ -129,7 +134,7 @@ INSERT 0 1
 
 ### 7.2 Redémarrage des conteneurs
 
-Les commandes suivantes ont été exécutées :
+Les commandes suivantes ont été utilisées lors du test de persistance :
 
 ```powershell
 docker compose down
@@ -137,13 +142,11 @@ docker compose up -d
 docker compose ps
 ```
 
-L'option `-v` n'a pas été utilisée afin de conserver
-les volumes de données.
+L'option `-v` n'a pas été utilisée afin de conserver les volumes de données.
 
 ### 7.3 Vérification après redémarrage
 
-Après le redémarrage, une requête SELECT
-a été exécutée sur la table de test.
+Après le redémarrage, une requête `SELECT` a été exécutée sur la table de test.
 
 Résultat :
 
@@ -155,15 +158,11 @@ id | message
 
 La donnée était toujours présente.
 
-Ce résultat confirme la persistance de cette donnée
-PostgreSQL après l'arrêt et le redémarrage
-des conteneurs Docker Compose.
+Ce résultat confirme la persistance de la donnée de test PostgreSQL après l'arrêt et le redémarrage des conteneurs.
 
 ### 7.4 Nettoyage
 
-La table temporaire a ensuite été supprimée.
-
-Commande SQL :
+La table de test a ensuite été supprimée avec la commande :
 
 ```sql
 DROP TABLE IF EXISTS public.test_persistance_td;
@@ -177,38 +176,58 @@ DROP TABLE
 
 Le nettoyage a été effectué avec succès.
 
-## 8. Limites et vérifications restantes
+## 8. Démonstration vidéo
+
+Une vidéo de démonstration a été réalisée pour présenter le fonctionnement de l'environnement Docker Compose.
+
+Elle montre :
+
+- La vérification des services avec `docker compose ps`.
+- L'ouverture de l'interface Web GestiTaches.
+- La présentation du formulaire de création d'une tâche.
+- La consultation de l'endpoint de santé du backend Spring Boot.
+- La vérification du conteneur PostgreSQL et de ses journaux dans Docker Desktop.
+- Le redémarrage des services avec `docker compose restart`.
+- La vérification de leur état après redémarrage.
+
+**Titre :** INF1763 — Livrable 3 — Démonstration Docker GestiTaches
+
+**Durée :** environ 3 minutes.
+
+**Lien YouTube :** https://youtu.be/kBQvaJ_KFMc
+
+La vidéo présente les principales vérifications de fonctionnement des conteneurs. Le test de persistance PostgreSQL est documenté séparément dans la section 7.
+
+## 9. Limites et vérifications restantes
 
 Les vérifications réalisées confirment :
 
 - Le démarrage des conteneurs Docker.
 - Le fonctionnement du serveur PostgreSQL.
 - L'accessibilité de l'application Web.
-- La réponse de l'endpoint de santé.
-- La persistance d'une donnée PostgreSQL après redémarrage.
+- La réponse de l'endpoint de santé du backend.
+- La persistance d'une donnée de test PostgreSQL après redémarrage.
+- Le redémarrage des services Docker Compose.
+- La réalisation d'une vidéo de démonstration.
 
-Les éléments suivants restent à vérifier :
+Certains éléments restent à vérifier :
 
 - L'intégration complète de l'API REST avec PostgreSQL.
 - La persistance des véritables données métier.
-- Le fonctionnement des opérations de prêt et de retour.
-- Un endpoint de santé dynamique.
-- La conformité du déploiement à toutes les exigences du sujet.
-- La vidéo de démonstration demandée pour le livrable 3.
+- Le fonctionnement complet des fonctionnalités de gestion des tâches.
+- La vérification dynamique de la connexion PostgreSQL par le backend.
+- La conformité de l'ensemble du déploiement aux exigences du sujet.
 
-## 9. Conclusion
+La création d'une tâche depuis l'interface Web ne constitue pas, à elle seule, une preuve de sauvegarde réussie dans PostgreSQL.
 
-Les tests réalisés montrent que l'environnement Docker Compose
-de GestiTaches démarre correctement.
+## 10. Conclusion
 
-PostgreSQL est opérationnel et les données de test
-persistent après le redémarrage des conteneurs.
+Les tests réalisés montrent que l'environnement Docker Compose de GestiTaches fonctionne pour les principaux services de l'application.
 
-Le serveur Web répond avec le code HTTP 200
-et l'endpoint de santé retourne UP.
+Le serveur Web est accessible, le backend Spring Boot répond à son endpoint de santé et PostgreSQL est opérationnel.
 
-Ces résultats valident une partie de l'infrastructure
-de déploiement.
+Le test SQL a également permis de vérifier la persistance d'une donnée après redémarrage des conteneurs.
 
-Le fonctionnement complet de l'application PrêtMatériel
-nécessite encore des vérifications d'intégration.
+La vidéo de démonstration présente les principales manipulations effectuées pour contrôler l'environnement.
+
+Ces résultats valident une partie importante de l'infrastructure de déploiement. Des vérifications complémentaires restent nécessaires pour confirmer l'intégration complète des fonctionnalités métier avec la base de données.
